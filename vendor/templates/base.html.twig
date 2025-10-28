@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TicketFlow{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        @keyframes slide-in {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .animate-slide-in { animation: slide-in 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-black text-white">
+    {% block content %}{% endblock %}
+    
+    <!-- Include the main JavaScript file -->
+    <script src="/js/main.js"></script>
+    
+    {% if message %}
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const [type, text] = "{{ message }}".split(':');
+                showToast(text, type);
+            });
+        </script>
+    {% endif %}
+</body>
+</html>

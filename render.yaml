@@ -1,0 +1,14 @@
+# render.yaml
+services:
+  - type: web
+    name: ticketflow-php
+    env: php
+    plan: free
+    buildCommand: |
+      composer install --no-dev --optimize-autoloader
+      chmod -R 755 storage/
+      mkdir -p storage/sessions
+    startCommand: php -S 0.0.0.0:\$PORT -t public
+    envVars:
+      - key: APP_ENV
+        value: production

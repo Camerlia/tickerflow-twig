@@ -1,0 +1,31 @@
+{
+    "name": "user/ticketflow-twig",
+    "description": "Ticket Management System with Twig/PHP",
+    "type": "project",
+    "require-dev": {
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "User\\TicketflowTwig\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Camelia",
+            "email": "cameliaafolabi@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.0",
+        "twig/twig": "^3.0",
+        "symfony/http-foundation": "^6.0"
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "mkdir -p storage/sessions",
+            "chmod 755 storage/",
+            "chmod 755 storage/sessions/"
+        ]
+    }
+}
